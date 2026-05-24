@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mythic Team | الموقع الرسمي لفريق مثيك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- الألوان الأساسية والتنسيقات العامة --- */
+        :root {
+            --bg-color: #030b1e;      /* كحلي داكن جداً للخلفية */
+            --card-bg: #091733;       /* أزرق داكن للبطاقات */
+            --accent-color: #1e56cf;  /* أزرق الشعار المضيء */
+            --text-color: #ffffff;    /* اللون الأبيض الأساسي */
+            --text-muted: #8fa3cc;    /* لون نصوص فرعية رمادي مزرق */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- تأثيرات الخلفية الجمالية --- */
+        .bg-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(30,86,207,0.15) 0%, rgba(0,0,0,0) 70%);
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- شريط التنقل (Navigation) --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(3, 11, 30, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(30, 86, 207, 0.2);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* تنسيق اللوجو البرمجي في الهيدر العلوي */
+        .site-logo-svg {
+            width: 45px;
+            height: 45px;
+        }
+
+        /* تنسيق اللوجو البرمجي الكبير في الواجهة الترحيبية */
+        .hero-logo-svg {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 25px;
+        }
+
+        /* تأثير التوهج الأبيض والأزرق الفخم المطابق للوجو الأصلي المرفق */
+        .mythic-path {
+            fill: #ffffff;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 20px rgba(30, 86, 207, 0.8));
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ffffff, #8fa3cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--text-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* --- قسم المقدمة الرئيسي (Hero Section) --- */
+        .hero {
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+            text-shadow: 0 0 20px rgba(30, 86, 207, 0.6);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        /* الأزرار الاحترافية */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            box-shadow: 0 5px 15px rgba(30, 86, 207, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 86, 207, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- قسم أقسام الفريق (Sections) --- */
+        .section-container {
+            padding: 90px 8% 120px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* طاقم الفريق والمنصات */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(30, 86, 207, 0.4);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .card i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* منصات السوشل ميديا */
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .social-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0d2147;
+            padding: 12px 25px;
+            border-radius: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .social-box i {
+            font-size: 20px;
+        }
+
+        .social-box.yt:hover { border-color: #ff0000; background: rgba(255, 0, 0, 0.1); }
+        .social-box.tt:hover { border-color: #010101; background: rgba(255, 255, 255, 0.1); }
+        .social-box.ig:hover { border-color: #e1306c; background: rgba(225, 48, 108, 0.1); }
+        .social-box.dc:hover { border-color: #5865f2; background: rgba(88, 101, 242, 0.1); }
+
+        /* --- التقييم والشكاوى (Feedback Area) --- */
+        .interact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            border: 1px solid rgba(30, 86, 207, 0.2);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255,255,255,0.05);
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 5px 15px;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--text-color);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0d2147;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(30, 86, 207, 0.3);
+        }
+
+        /* نظام تقييم النجوم */
+        .stars-rating {
+            display: flex;
+            gap: 10px;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .stars-rating input {
+            display: none;
+        }
+
+        .stars-rating label {
+            font-size: 30px;
+            color: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .stars-rating input:checked ~ label,
+        .stars-rating label:hover,
+        .stars-rating label:hover ~ label {
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
+        }
+
+        /* إشعار النجاح */
+        .alert-success {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* --- التذييل (Footer) --- */
+        footer {
+            background-color: #020714;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* شاشات الهواتف الذكية */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; padding: 20px; }
+            nav ul { gap: 15px; }
+            .hero h1 { font-size: 38px; }
+            .hero p { font-size: 16px; }
+            .section-container { padding: 60px 5% 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="logo-area">
+            <svg class="site-logo-svg" viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg">
+                <path class="mythic-path" d="M 250,225 L 154,120 L 154,175 L 250,285 L 346,175 L 346,120 Z 
+                         M 250,305 L 154,200 L 154,435 L 210,490 L 210,290 L 250,335 L 290,290 L 290,490 L 346,435 L 346,200 Z" />
+            </svg>
+            <span class="brand-name">Mythic</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#about">عن مثيك</a></li>
+                <li><a href="#social">المنصات</a></li>
+                <li><a href="#feedback">الشكاوى والتقييم</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <svg class="hero-logo-svg" viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg">
+            <path class="mythic-path" d="M 250,225 L 154,120 L 154,175 L 250,285 L 346,175 L 346,120 Z 
+                     M 250,305 L 154,200 L 154,435 L 210,490 L 210,290 L 250,335 L 290,290 L 290,490 L 346,435 L 346,200 Z" />
+        </svg>
+        
+        <h1>صناعة المحتوى واللعب بأسلوب <span>MYTHIC</span></h1>
+        <p>مرحباً بكم في المنصة الرسمية لفريق Mythic. نحن تجمع رائد يضم نخبة من أقوى صناع المحتوى المحترفين واللاعبين المبدعين في الوطن العربي، نسير على خطى الكبار لنصنع عصراً جديداً من المتعة والبطولات.</p>
+        <div class="btn-group">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScrg3OMcaOUP8lr8Pv7BTov6yu94BLre4Dkwn6PC71DauVctw/viewform" target="_blank" class="btn btn-primary">تقديم الانضمام للفريق <i class="fa-solid fa-paper-plane"></i></a>
+            <a href="https://discord.gg/9VjhNaKbd" target="_blank" class="btn btn-secondary">سيرفر الديسكورد <i class="fa-brands fa-discord"></i></a>
+        </div>
+    </section>
+
+    <section class="section-container" id="about">
+        <h2 class="section-title">عن فريقنا</h2>
+        <div class="about-grid">
+            <div class="card">
+                <i class="fa-solid fa-gamepad"></i>
+                <h3>رياضة إلكترونية واحتراف</h3>
+                <p>ننافس في أقوى البطولات والمنافسات لنضع اسم Mythic دائماً في الصدارة بفضل لاعبينا المحترفين.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-video"></i>
+                <h3>صناعة محتوى ترفيهي</h3>
+                <p>ننتج مقاطع فيديو، بثوث مباشرة، ومحتوى إبداعي فريد يهدف لتقديم أفضل تجربة ترفيهية للمتابع العربي.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-users"></i>
+                <h3>مجتمع جيمنج متكامل</h3>
+                <p>عبر ديسكورد وباقي منصاتنا، نبني مجتمعاً تفاعلياً يجمع اللاعبين لتبادل الخبرات وتكوين الصداقات.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container" id="social" style="background: rgba(255,255,255,0.01);">
+        <h2 class="section-title">منصاتنا الرسمية</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 40px;">تابع آخر أعمالنا، كليباتنا وبثوثنا المباشرة عبر حساباتنا:</p>
+        <div class="social-row">
+            <a href="https://youtube.com/@mythic_esport?si=-jj5M2b_rhQqaEdN" target="_blank" class="social-box yt">
+                <i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube
+            </a>
+            <a href="https://www.tiktok.com/@mythic__esports" target="_blank" class="social-box tt">
+                <i class="fa-brands fa-tiktok" style="color: #fff;"></i> TikTok
+            </a>
+            <a href="https://www.instagram.com/mythic__esport?igsh=azFyY3B2a3hqeTA0&utm_source=qr" target="_blank" class="social-box ig">
+                <i class="fa-brands fa-instagram" style="color: #e1306c;"></i> Instagram
+            </a>
+            <a href="https://discord.gg/9VjhNaKbd" target="_blank" class="social-box dc">
+                <i class="fa-brands fa-discord" style="color: #5865f2;"></i> Discord
+            </a>
+        </div>
+    </section>
+
+    <section class="section-container" id="feedback">
+        <h2 class="section-title">صوت المجتمع</h2>
+        <div class="interact-box">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('rating')">تقييم الفريق</button>
+                <button class="tab-btn" onclick="switchTab('complaint')">تقديم شكوى أو اقتراح</button>
+            </div>
+
+            <div id="rating-form" class="form-content active">
+                <form onsubmit="sendToWhatsApp(event, 'rating')">
+                    <div class="input-group">
+                        <label>الاسم (اختياري)</label>
+                        <input type="text" id="rating-name" placeholder="اكتب اسمك هنا">
+                    </div>
+                    <div class="input-group">
+                        <label>ما هو تقييمك العام لتجربتك مع فريقنا؟</label>
+                        <div class="stars-rating">
+                            <input type="radio" id="star5" name="stars" value="5 نجوم"><label for="star5" class="fa-solid fa-star"></label>
+                            <input type="radio" id="star4" name="stars" value="4 نجوم"><label for="star4" class="fa-solid fa-star"></label>
+                            <input type="radio" id="star3" name="stars" value="3 نجوم"><label for="star3" class="fa-solid fa-star"></label>
+                            <input type="radio" id="star2" name="stars" value="2 نجوم"><label for="star2" class="fa-solid fa-star"></label>
+                            <input type="radio" id="star1" name="stars" value="1 نجمة"><label for="star1" class="fa-solid fa-star"></label>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>رأيك بالفريق</label>
+                        <textarea id="rating-text" rows="4" placeholder="اكتب رأيك أو نصيحتك لتطوير محتوى الفريق..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال التقييم عبر WhatsApp</button>
+                </form>
+            </div>
+
+            <div id="complaint-form" class="form-content">
+                <form onsubmit="sendToWhatsApp(event, 'complaint')">
+                    <div class="input-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="complaint-name" placeholder="اكتب اسمك الثلاثي" required>
+                    </div>
+                    <div class="input-group">
+                        <label>نوع الرسالة</label>
+                        <select id="complaint-type" required>
+                            <option value="شكوى">تقديم شكوى عن (عضو / لاعب / سيرفر)</option>
+                            <option value="اقتراح إبداعي">اقتراح إبداعي جديد للفريق</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>تفاصيل الشكوى أو الاقتراح</label>
+                        <textarea id="complaint-text" rows="5" placeholder="يرجى كتابة التفاصيل بوضوح (وذكر أسماء الأطراف المعنية إن وجدت)..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; background-color: #d63031; box-shadow: 0 5px 15px rgba(214, 48, 49, 0.3);">إرسال الرسالة عبر WhatsApp</button>
+                </form>
+            </div>
+
+            <div id="success-alert" class="alert-success">تم تجهيز الرسالة! جاري تحويلك إلى تطبيق WhatsApp...</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 لفريق <strong>Mythic Team</strong>. صُنع بكل شغف للاعبين وصناع المحتوى العرب.</p>
+    </footer>
+
+    <script>
+        function switchTab(type) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.form-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            if(type === 'rating') {
+                tabs[0].classList.add('active');
+                document.getElementById('rating-form').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('complaint-form').classList.add('active');
+            }
+            document.getElementById('success-alert').style.display = 'none';
+        }
+
+        function sendToWhatsApp(event, formType) {
+            event.preventDefault();
+            
+            const phoneNumber = "966535435064"; 
+            let message = "";
+            
+            if (formType === 'rating') {
+                const name = document.getElementById('rating-name').value || "فاعل خير";
+                const text = document.getElementById('rating-text').value;
+                const starsInput = document.querySelector('input[name="stars"]:checked');
+                const stars = starsInput ? starsInput.value : "لم يتم التحديد";
+                
+                message = `*🔥 [تقييم جديد لفريق Mythic]*\n\n`;
+                message += `*👤 المرسل:* ${name}\n`;
+                message += `*⭐ التقييم:* ${stars}\n`;
+                message += `*📝 الرأي:* ${text}`;
+                
+            } else if (formType === 'complaint') {
+                const name = document.getElementById('complaint-name').value;
+                const type = document.getElementById('complaint-type').value;
+                const text = document.getElementById('complaint-text').value;
+                
+                message = `*⚠️ [بلاغ / اقتراح جديد لفريق Mythic]*\n\n`;
+                message += `*👤 المرسل:* ${name}\n`;
+                message += `*🗂️ النوع:* ${type}\n`;
+                message += `*💬 التفاصيل:* ${text}`;
+            }
+            
+            const alertBox = document.getElementById('success-alert');
+            alertBox.style.display = 'block';
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+            
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+                alertBox.style.display = 'none';
+            }, 1000);
+            
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
